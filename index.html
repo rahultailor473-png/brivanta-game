@@ -1,0 +1,128 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#17152d">
+<title>Brivanta – Brain Quest</title>
+<style>
+:root{--bg:#111026;--panel:#211d40;--panel2:#2c2751;--line:#49436f;--text:#fff;--muted:#bdb8dc;--purple:#9a87ff;--pink:#f08bc9;--green:#4bd5a0;--red:#ff7895;--gold:#ffd36a}
+*{box-sizing:border-box}body{margin:0;min-height:100vh;background:radial-gradient(ellipse at 50% -10%,#453477 0,#1b1835 42%,#111026 78%);color:var(--text);font-family:Inter,system-ui,-apple-system,Segoe UI,sans-serif}
+button{font:inherit}.app{width:min(100%,560px);margin:auto;padding:18px 16px 36px}
+header{display:flex;justify-content:space-between;align-items:center;gap:10px;margin:4px 0 22px}.brand{font-size:20px;font-weight:950;letter-spacing:.2px}.brand span{color:#b6a7ff}.wallet{background:#30294f;border:1px solid #5b507f;border-radius:30px;padding:9px 13px;font-size:13px;font-weight:750;white-space:nowrap}
+.hero{text-align:center;padding:8px 0 16px}.hero .spark{font-size:42px}.hero h1{font-size:30px;line-height:1.1;margin:7px 0}.hero p{color:var(--muted);margin:0}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:9px;margin:12px 0 16px}.stat{background:#211e3d;border:1px solid #40395f;border-radius:15px;padding:11px 8px;text-align:center}.stat b{display:block;font-size:18px}.stat small{color:var(--muted);font-size:11px}
+.tabs{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:14px 0}.tab{border:1px solid #4b436f;background:#282344;color:#d8d2f5;padding:11px 5px;border-radius:13px;font-weight:800;font-size:13px}.tab.active{background:linear-gradient(120deg,#7967e8,#a17ce9);border-color:transparent;color:white}
+.panel{background:linear-gradient(155deg,#292546,#1d1a36);border:1px solid var(--line);border-radius:23px;padding:20px 17px;box-shadow:0 16px 38px #08071566;margin-top:12px}
+.row{display:flex;align-items:center;justify-content:space-between;gap:10px}.tag{display:inline-block;background:#39335f;color:#cfc6ff;padding:6px 11px;border-radius:30px;font-size:11px;font-weight:900;letter-spacing:.5px}.muted{color:var(--muted)}.progress{height:8px;background:#3b355b;border-radius:20px;overflow:hidden;margin:13px 0 5px}.bar{height:100%;width:0;background:linear-gradient(90deg,#8978ff,#e19bd9);transition:width .25s}
+.question{font-size:23px;line-height:1.38;font-weight:850;text-align:center;margin:22px 3px}.answers{display:grid;gap:10px}.answer{width:100%;text-align:left;border:1px solid #514a78;background:#302b52;color:#fff;border-radius:15px;padding:15px;font-weight:750;font-size:16px;cursor:pointer;transition:.15s}.answer:active{transform:scale(.99)}.answer:disabled{cursor:default;opacity:1}.answer.correct{border-color:var(--green);background:#164b40}.answer.wrong{border-color:var(--red);background:#55263a}
+.feedback{min-height:27px;text-align:center;font-weight:750;margin:14px 0 2px}.good{color:#72e8bb}.bad{color:#ff9caf}.actions{display:flex;gap:9px;margin-top:14px}.btn{border:0;border-radius:14px;padding:13px 15px;font-weight:850;cursor:pointer}.primary{background:linear-gradient(100deg,#8170f0,#b07fe8);color:white;flex:1}.secondary{background:#3a345e;color:#eeeaff}.btn:disabled{opacity:.45;cursor:not-allowed}
+.section-title{font-size:19px;margin:0 0 5px}.wheel-wrap{text-align:center;padding:8px 0 4px}.wheel{width:210px;height:210px;border-radius:50%;margin:14px auto 18px;border:8px solid #554a82;background:conic-gradient(#ffcf69 0 45deg,#8978ff 45deg 90deg,#f18ac9 90deg 135deg,#5ccda7 135deg 180deg,#ffcf69 180deg 225deg,#8978ff 225deg 270deg,#f18ac9 270deg 315deg,#5ccda7 315deg);display:grid;place-items:center;box-shadow:0 8px 30px #08071588;position:relative}.wheel:before{content:"🎁";font-size:46px;background:#272142;border:5px solid #e9d8ff;border-radius:50%;width:82px;height:82px;display:grid;place-items:center}.wheel:after{content:"▼";position:absolute;top:-20px;color:#fff;font-size:22px;text-shadow:0 2px 4px #000}
+.wheel.spin{animation:spin 1.8s cubic-bezier(.15,.75,.2,1)}@keyframes spin{to{transform:rotate(1440deg)}}
+.reward{font-size:21px;font-weight:900;color:var(--gold);min-height:30px}.levels{display:grid;grid-template-columns:repeat(5,1fr);gap:9px;margin-top:15px}.level{border:1px solid #4d456f;background:#302b52;border-radius:13px;padding:12px 3px;text-align:center;font-weight:850;color:white}.level.done{background:#174b40;border-color:#48c999}.level.locked{opacity:.4}.level small{display:block;color:#c7c0e7;font-size:10px;font-weight:600;margin-top:3px}
+.result{text-align:center}.trophy{font-size:54px}.score{font-size:38px;font-weight:950;color:#c5b6ff;margin:8px}
+.hidden{display:none!important}.notice{font-size:12px;color:var(--muted);text-align:center;margin-top:13px}footer{text-align:center;color:#827c9f;font-size:11px;margin-top:22px}
+@media(min-width:480px){.app{padding-top:25px}.panel{padding:24px}.question{font-size:25px}}
+</style>
+</head>
+<body>
+<main class="app">
+<header><div class="brand">💜 <span>BRIVANTA</span></div><div class="wallet" id="wallet">🪙 0 coins</div></header>
+<section class="hero"><div class="spark">✨🧠✨</div><h1>Brain Quest</h1><p>Socho, samjho aur har din kuch naya seekho!</p></section>
+<div class="stats">
+ <div class="stat"><b id="statLevel">1 / 30</b><small>Current level</small></div>
+ <div class="stat"><b id="statStars">0 ⭐</b><small>Stars earned</small></div>
+ <div class="stat"><b id="statStreak">0 🔥</b><small>Day streak</small></div>
+</div>
+<nav class="tabs">
+ <button class="tab active" data-tab="play">🎮 Play</button>
+ <button class="tab" data-tab="spin">🎡 Daily Spin</button>
+ <button class="tab" data-tab="levels">🏆 Levels</button>
+</nav>
+<section id="playView">
+ <div class="row"><span class="tag" id="category">NUMBER LOGIC</span><span class="muted" id="levelLabel">LEVEL 1</span></div>
+ <div class="progress"><div class="bar" id="bar"></div></div>
+ <div class="row muted" style="font-size:12px"><span id="progressText">0 of 30 completed</span><span id="questionCount">Question 1</span></div>
+ <div class="panel">
+  <div class="question" id="question"></div>
+  <div class="answers" id="answers"></div>
+  <div class="feedback" id="feedback" aria-live="polite"></div>
+  <div class="actions"><button class="btn secondary" id="hint">💡 Hint</button><button class="btn primary hidden" id="next">Next level →</button></div>
+ </div>
+ <p class="notice">Har sahi jawab par +10 coins aur 1 star milta hai.</p>
+</section>
+<section id="spinView" class="hidden">
+ <div class="panel">
+  <div class="center"><span class="tag">DAILY BONUS</span></div>
+  <h2 class="section-title" style="text-align:center;margin-top:13px">Aaj ka lucky spin!</h2>
+  <p class="muted" style="text-align:center;margin:5px 0">Roz ek free spin. Jeeto bonus coins!</p>
+  <div class="wheel-wrap"><div class="wheel" id="wheel"></div><div class="reward" id="reward"></div></div>
+  <button class="btn primary" id="spinBtn" style="width:100%">🎡 Spin now</button>
+  <p class="notice" id="spinNote">Daily spin resets every day.</p>
+ </div>
+</section>
+<section id="levelsView" class="hidden">
+ <div class="panel">
+  <h2 class="section-title">Your adventure map</h2><p class="muted" style="margin:5px 0">Complete levels to unlock the next challenge.</p>
+  <div class="levels" id="levels"></div>
+ </div>
+</section>
+<section id="resultView" class="panel result hidden">
+ <div class="trophy">🏆</div><h2>All levels completed!</h2><p class="muted">Amazing! Brivanta Brain Quest champion.</p><div class="score" id="finalScore">30 / 30</div><button class="btn primary" id="playAgain">Play again ↻</button>
+</section>
+<footer>Brivanta • Brain Quest • Learn, Play & Shine</footer>
+</main>
+<script>
+const puzzles=[
+{c:"NUMBER LOGIC",q:"Agla number kya hoga? 2, 4, 8, 16, __",a:["18","24","32","30"],x:2,h:"Har baar number double ho raha hai.",w:"2 × 2 = 4, 4 × 2 = 8, 8 × 2 = 16, isliye 16 × 2 = 32."},
+{c:"TRICK QUESTION",q:"Race mein tumne second position wale ko overtake kiya. Ab tum kis position par ho?",a:["First","Second","Third","Last"],x:1,h:"Tumne first position wale ko overtake nahi kiya.",w:"Second position wale ko cross karne par tum second banoge."},
+{c:"PATTERN PUZZLE",q:"Kaunsa number alag hai?",a:["9","16","25","30"],x:3,h:"Teen numbers perfect squares hain.",w:"9, 16 aur 25 perfect squares hain. 30 nahi."},
+{c:"BRAIN TEASER",q:"Ek farmer ke paas 10 sheep thi. 3 ko chhodkar sab bhaag gayi. Kitni bachi?",a:["7","3","10","0"],x:1,h:"'3 ko chhodkar sab' ka matlab dhyan se samjho.",w:"3 sheep ko chhodkar baaki bhaag gayi, isliye 3 bachi."},
+{c:"MATH MAGIC",q:"5 machines 5 minutes mein 5 toys banati hain. 100 machines 100 toys kitne minutes mein banayengi?",a:["100 minutes","20 minutes","5 minutes","1 minute"],x:2,h:"Sabhi machines ek saath kaam karengi.",w:"Har machine 5 minutes mein 1 toy banati hai. 100 machines 100 toys 5 minutes mein banayengi."},
+{c:"ODD ONE OUT",q:"Inmein se kaunsa shape baaki se alag hai?",a:["Triangle","Square","Circle","Rectangle"],x:2,h:"Ek shape ke straight sides nahi hote.",w:"Circle ke straight sides aur corners nahi hote."},
+{c:"NUMBER LOGIC",q:"Agla number batao: 3, 6, 9, 12, __",a:["14","15","16","18"],x:1,h:"Har baar 3 add karo.",w:"12 + 3 = 15."},
+{c:"GENERAL KNOWLEDGE",q:"Ek week mein kitne days hote hain?",a:["5","6","7","8"],x:2,h:"Monday se Sunday tak gino.",w:"Ek week mein 7 days hote hain."},
+{c:"WORD PUZZLE",q:"'Kamal' shabd mein kitne letters hain?",a:["4","5","6","7"],x:1,h:"K-A-M-A-L ko gino.",w:"Kamal mein 5 letters hain."},
+{c:"MATH MAGIC",q:"12 + 8 ÷ 4 = ?",a:["5","14","20","8"],x:1,h:"Division pehle solve hota hai.",w:"8 ÷ 4 = 2, phir 12 + 2 = 14."},
+{c:"NATURE QUIZ",q:"Paudhe apna khana banane ke liye kiski roshni use karte hain?",a:["Moon","Sun","Stars","Bulb"],x:1,h:"Din mein aasman mein kya chamakta hai?",w:"Paudhe sunlight ki madad se photosynthesis karte hain."},
+{c:"NUMBER LOGIC",q:"Agla number: 1, 4, 9, 16, __",a:["20","24","25","36"],x:2,h:"Ye 1², 2², 3², 4² hain.",w:"Agla square 5² = 25 hai."},
+{c:"RIDDLE TIME",q:"Aisi kaunsi cheez hai jo paani peete hi mar jaati hai?",a:["Fish","Fire","Plant","Frog"],x:1,h:"Ye cheez jalti hai.",w:"Fire paani se bujh jaati hai."},
+{c:"MATH MAGIC",q:"Ek dozen mein kitni cheezein hoti hain?",a:["10","12","15","20"],x:1,h:"Eggs ke ek standard dozen ko yaad karo.",w:"Ek dozen mein 12 cheezein hoti hain."},
+{c:"LOGIC PUZZLE",q:"Agar aaj Tuesday hai, toh 3 din baad kaunsa din hoga?",a:["Thursday","Friday","Saturday","Sunday"],x:1,h:"Wednesday, Thursday, phir agla din.",w:"Tuesday ke 3 din baad Friday hoga."},
+{c:"ANIMAL QUIZ",q:"Duniya ka sabse bada land animal kaunsa hai?",a:["Lion","Giraffe","Elephant","Tiger"],x:2,h:"Iske bade kaan aur trunk hoti hai.",w:"African elephant sabse bada land animal hai."},
+{c:"NUMBER LOGIC",q:"Agla number: 100, 90, 80, 70, __",a:["65","60","55","50"],x:1,h:"Har baar 10 kam ho raha hai.",w:"70 - 10 = 60."},
+{c:"WORD PUZZLE",q:"Inmein se kaunsa word ulta-seedha same padhta hai?",a:["LEVEL","APPLE","HOUSE","MANGO"],x:0,h:"Pehla aur aakhri letter same hain; beech bhi match karta hai.",w:"LEVEL dono taraf se same padhta hai."},
+{c:"SCIENCE QUIZ",q:"Hum saans lene ke liye kaunsi gas use karte hain?",a:["Carbon dioxide","Oxygen","Helium","Nitrogen"],x:1,h:"Ye gas hawa mein hoti hai aur O se shuru hoti hai.",w:"Hum oxygen gas use karte hain."},
+{c:"MATH MAGIC",q:"7 × 8 = ?",a:["54","56","64","58"],x:1,h:"7 ke table ko yaad karo.",w:"7 × 8 = 56."},
+{c:"LOGIC PUZZLE",q:"Ek basket mein 5 apples hain. Tum 2 le lete ho. Tumhare paas kitne apples hain?",a:["2","3","5","7"],x:0,h:"Jo apples tumne liye, woh tumhare paas hain.",w:"Tumne 2 apples liye, toh tumhare paas 2 hain."},
+{c:"GEOGRAPHY",q:"India ki capital kya hai?",a:["Mumbai","Ahmedabad","New Delhi","Jaipur"],x:2,h:"Yahan India ki Parliament hai.",w:"India ki capital New Delhi hai."},
+{c:"NUMBER LOGIC",q:"Agla number: 5, 10, 20, 40, __",a:["45","60","80","100"],x:2,h:"Har baar double karo.",w:"40 × 2 = 80."},
+{c:"RIDDLE TIME",q:"Mere paas hands hain par main clap nahi kar sakta. Main kya hoon?",a:["Robot","Clock","Teacher","Monkey"],x:1,h:"Ye time batata hai.",w:"Clock ke hands hote hain."},
+{c:"SCIENCE QUIZ",q:"Paani ka chemical formula kya hai?",a:["CO2","O2","H2O","NaCl"],x:2,h:"Ismein hydrogen aur oxygen hote hain.",w:"Water ka formula H2O hai."},
+{c:"MATH MAGIC",q:"50 ka aadha kitna hota hai?",a:["20","25","30","35"],x:1,h:"50 ko 2 se divide karo.",w:"50 ÷ 2 = 25."},
+{c:"ANIMAL QUIZ",q:"Kaunsa bird aam taur par peeche ki taraf bhi ud sakta hai?",a:["Eagle","Parrot","Hummingbird","Crow"],x:2,h:"Ye chhota bird hawa mein hover bhi karta hai.",w:"Hummingbird peeche ki taraf ud sakta hai."},
+{c:"PATTERN PUZZLE",q:"Agla letter kya hoga? A, C, E, G, __",a:["H","I","J","K"],x:1,h:"Ek letter chhodkar aage badho.",w:"A, C, E, G ke baad I aata hai."},
+{c:"GENERAL KNOWLEDGE",q:"Rainbow mein traditionally kitne colours bataye jaate hain?",a:["5","6","7","8"],x:2,h:"VIBGYOR yaad karo.",w:"Rainbow ke 7 colours bataye jaate hain."},
+{c:"FINAL BOSS",q:"Ek number ko 2 se multiply kiya, phir 6 add kiya. Answer 20 aaya. Original number kya tha?",a:["5","6","7","8"],x:2,h:"20 mein se 6 minus karo, phir 2 se divide.",w:"(20 - 6) ÷ 2 = 7."}
+];
+// Correct final boss option is 7 (index 2); ensure explanation matches.
+let unlocked=Number(localStorage.getItem("brivanta_unlocked")||1),coins=Number(localStorage.getItem("brivanta_coins")||0),stars=Number(localStorage.getItem("brivanta_stars")||0),done=JSON.parse(localStorage.getItem("brivanta_done")||"[]"),streak=Number(localStorage.getItem("brivanta_streak")||0),lastDay=localStorage.getItem("brivanta_lastday")||"",index=Math.min(unlocked-1,puzzles.length-1),answered=false;
+const $=id=>document.getElementById(id),today=new Date().toLocaleDateString("en-CA");
+function save(){localStorage.setItem("brivanta_unlocked",unlocked);localStorage.setItem("brivanta_coins",coins);localStorage.setItem("brivanta_stars",stars);localStorage.setItem("brivanta_done",JSON.stringify(done));localStorage.setItem("brivanta_streak",streak);localStorage.setItem("brivanta_lastday",lastDay)}
+function updateStats(){$("wallet").textContent=`🪙 ${coins} coins`;$("statLevel").textContent=`${Math.min(unlocked,30)} / 30`;$("statStars").textContent=`${stars} ⭐`;$("statStreak").textContent=`${streak} 🔥`}
+function load(){if(index>=puzzles.length){showResult();return}answered=false;let p=puzzles[index];$("category").textContent=p.c;$("levelLabel").textContent=`LEVEL ${index+1}`;$("questionCount").textContent=`Challenge ${index+1}`;$("progressText").textContent=`${done.length} of 30 completed`;$("bar").style.width=`${done.length/30*100}%`;$("question").textContent=p.q;$("feedback").textContent="";$("feedback").className="feedback";$("hint").disabled=false;$("next").classList.add("hidden");$("answers").innerHTML="";p.a.forEach((v,i)=>{let b=document.createElement("button");b.className="answer";b.textContent=String.fromCharCode(65+i)+".  "+v;b.onclick=()=>choose(i);$("answers").appendChild(b)});updateStats()}
+function choose(n){if(answered)return;answered=true;let p=puzzles[index],buttons=[...$("answers").children];buttons.forEach((b,i)=>{b.disabled=true;if(i===(p.fix??p.x))b.classList.add("correct")});if(n===(p.fix??p.x)){if(!done.includes(index+1)){done.push(index+1);stars++;coins+=10} $("feedback").textContent="✓ Bilkul sahi! +10 coins";$("feedback").className="feedback good"}else{$("feedback").textContent="Almost! Sahi jawab green mein hai. "+p.w;$("feedback").className="feedback bad";buttons[n].classList.add("wrong")}if(index+1>=unlocked)unlocked=Math.min(30,index+2);$("bar").style.width=`${done.length/30*100}%`;$("progressText").textContent=`${done.length} of 30 completed`;$("hint").disabled=true;$("next").textContent=index===29?"See result →":"Next level →";$("next").classList.remove("hidden");save();updateStats()}
+$("hint").onclick=()=>{let p=puzzles[index];$("feedback").textContent="💡 "+p.h;$("feedback").className="feedback";$("hint").disabled=true};
+$("next").onclick=()=>{if(index<29){index++;load()}else showResult()};
+function showResult(){$("playView").classList.add("hidden");$("resultView").classList.remove("hidden");$("finalScore").textContent=`${done.length} / 30 levels completed`;$("resultView").scrollIntoView({behavior:"smooth",block:"center"})}
+$("playAgain").onclick=()=>{$("resultView").classList.add("hidden");index=0;load();$("playView").classList.remove("hidden")};
+function showTab(t){document.querySelectorAll(".tab").forEach(b=>b.classList.toggle("active",b.dataset.tab===t));["play","spin","levels"].forEach(v=>$(v+"View").classList.toggle("hidden",v!==t));$("resultView").classList.add("hidden");if(t==="levels")renderLevels();if(t==="spin")refreshSpin()}
+document.querySelectorAll(".tab").forEach(b=>b.onclick=()=>showTab(b.dataset.tab));
+function renderLevels(){$("levels").innerHTML="";puzzles.forEach((p,i)=>{let b=document.createElement("button");b.className="level "+(done.includes(i+1)?"done":i+1>unlocked?"locked":"");b.innerHTML=(done.includes(i+1)?"⭐":i+1>unlocked?"🔒":i+1)+"<small>"+(done.includes(i+1)?"Done":i+1>unlocked?"Locked":"Play")+"</small>";b.disabled=i+1>unlocked;b.onclick=()=>{index=i;showTab("play");load()};$("levels").appendChild(b)})}
+function refreshSpin(){let used=localStorage.getItem("brivanta_spin_day")===today;$("spinBtn").disabled=used;$("spinBtn").textContent=used?"Come back tomorrow ✓":"🎡 Spin now";$("spinNote").textContent=used?"Your daily bonus has been claimed. See you tomorrow!":"One free spin every day. Good luck!";if(used&& !$("reward").textContent)$("reward").textContent="Daily reward collected"}
+$("spinBtn").onclick=()=>{if(localStorage.getItem("brivanta_spin_day")===today)return;let rewards=[10,20,30,50,100],reward=rewards[Math.floor(Math.random()*rewards.length)];$("spinBtn").disabled=true;$("wheel").classList.remove("spin");void $("wheel").offsetWidth;$("wheel").classList.add("spin");setTimeout(()=>{coins+=reward;localStorage.setItem("brivanta_spin_day",today);$("reward").textContent=`🎉 You won ${reward} coins!`;refreshSpin();save();updateStats()},1850)};
+if(lastDay!==today){let yesterday=new Date(Date.now()-86400000).toLocaleDateString("en-CA");streak=lastDay===yesterday?streak+1:1;lastDay=today;save()}
+if(puzzles.length===30 && done.length===30){unlocked=30}
+updateStats();load();
+</script>
+</body></html>
